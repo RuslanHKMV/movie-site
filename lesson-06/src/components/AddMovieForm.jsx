@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import "./AddMovieForm.css";
 
 const emptyForm = {
@@ -13,6 +14,7 @@ const emptyForm = {
 function AddMovieForm({ onAdd }) {
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
@@ -21,12 +23,13 @@ function AddMovieForm({ onAdd }) {
 
   function handleSubmit(e) {
     e.preventDefault();
+
     if (form.title.trim() === "") {
       setError("כתבו את שם הסרט");
       return;
     }
 
-    onAdd({
+    const newMovie = {
       id: Date.now(),
       title: form.title.trim(),
       year: Number(form.year),
@@ -35,10 +38,10 @@ function AddMovieForm({ onAdd }) {
       rating: Number(form.rating),
       poster: "/posters/placeholder.svg",
       available: form.available,
-    });
+    };
 
-    setForm(emptyForm);
-    setError("");
+    onAdd(newMovie);
+    navigate(`/movies/${newMovie.id}`);
   }
 
   return (
